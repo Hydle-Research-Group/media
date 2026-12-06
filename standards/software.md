@@ -1,14 +1,14 @@
-# Standards For Writing Medical-Grade Software
+# Standards For Writing Safety-Critical Software
 
-**Rev. 1, November 2026**
+**Revision 2, 3 December 2026**
 
-This document was inscribed to define a set of rules individuals can follow when writing software for medical devices. Software may be designed for embedded systems with limited resources or general purpose computers with an OS, however, it shall always follow the design rules listed in this document.
+This document was inscribed to define a set of rules individuals can follow when writing software for safety-critical devices. Software may be designed for embedded systems with limited resources or general purpose computers with an OS, however, it shall always follow the design rules listed in this document.
 
-The rules are created under Murphy's Law that “Anything that can fail will fail.” The universe, users, and computers are all weird, un-predictable systems. It is almost never safe to assume “This motor will be at this position, every single time.” While we can never ensure complete success, we can ensure a percentage of success optimal enough for the safe day-to-day operation of medical apparatuses.
+The rules are created under Murphy's Law that “Anything that can fail will fail.” The universe, users, and computers are all weird, un-predictable systems. It is almost never safe to assume “This motor will be at this position, every single time.” While we can never ensure complete success, we can ensure a percentage of success optimal enough for the safe day-to-day operation of electronics.
 
 *Rules are in the format `SR-X`, where `SR` is short for "Software Rule" and `X` is the rule number.*
 
-### SR-01: Set hard-coded limitations and always compare against them.
+## SR-01: Set hard-coded limitations and always compare against them.
 
 Objects with defined limitations should always have maximum and/or minimum values to compare from. For example, if function A must always be in the range 0 through 100, global constants for function A’s range must be defined. By "compared against", we mean these limitations should be compared against, say, user input, or a value returned from another function.
 
